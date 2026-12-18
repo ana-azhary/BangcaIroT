@@ -90,6 +90,31 @@
     #toast {
       transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
     }
+
+    /* ===== FIX: ป้องกันตัวหนังสือกลืนกับพื้นหลังเขียว ===== */
+    /* ปุ่ม Filter ที่ active (พื้นเขียว) ต้องคงตัวหนังสือสีเข้มเสมอ แม้ hover/กดค้าง */
+    .filter-btn.active,
+    .filter-btn.active:hover,
+    .filter-btn.active:focus,
+    .filter-btn.active:active {
+      background-color: #18b85a !important;
+      color: #141414 !important;
+      border-color: #18b85a !important;
+    }
+
+    /* ปุ่ม Filter ที่ไม่ active: hover แค่ขอบ + พื้นอ่อน ไม่เปลี่ยนตัวอักษรเป็นเขียว */
+    .filter-btn:not(.active):hover {
+      border-color: rgba(24, 184, 90, 0.5);
+      background-color: #202421;
+      color: #9ca3af;
+    }
+
+    /* ปุ่มเลือกแพ็กเกจ: hover เปลี่ยนแค่ขอบ ไม่เปลี่ยนสีตัวอักษรให้กลืนพื้น */
+    .select-plan-btn:not(.select-plan-btn-solid):hover {
+      border-color: #18b85a;
+      color: #f3f4f6;
+      background-color: #202421;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-brand-green/30 selection:text-brand-text">
@@ -181,7 +206,7 @@
     <section id="hero" class="relative overflow-hidden bg-tech-grid border-b border-brand-border">
       <div class="absolute inset-0 hero-glow pointer-events-none"></div>
 
-      <!-- Subtle Minimal Islamic Geometric Frame (Corner Stars & Thin Framing Lines) -->
+      <!-- Subtle Minimal Islamic Geometric Frame -->
       <div class="pointer-events-none absolute inset-4 sm:inset-8 border border-brand-border/60 rounded-2xl">
         <svg class="absolute -top-4 -left-4 w-8 h-8 text-brand-green/35" viewBox="-40 -40 80 80">
           <use href="#rub-el-hizb" />
@@ -204,29 +229,24 @@
       </svg>
 
       <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 lg:py-36 text-center">
-        <!-- Terminal Badge -->
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-card border border-brand-border text-xs font-mono text-brand-green mb-8">
           <span class="w-2 h-2 rounded-full bg-brand-green"></span>
           <span>SYSTEM.READY // WEB &amp; APP DESIGN</span>
         </div>
 
-        <!-- Brand Highlight -->
         <p class="font-mono text-lg sm:text-xl text-brand-green font-semibold mb-4 tracking-wide">
           &gt; BangCairoT<span class="cursor-blink">_</span>
         </p>
 
-        <!-- Main Headline -->
         <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-brand-text leading-tight sm:leading-tight mb-6">
           ออกแบบเว็บและแอป<br class="hidden sm:block" />
           <span class="text-brand-green">ได้ทุกสไตล์</span>ตามใจคุณ
         </h1>
 
-        <!-- Subheadline -->
         <p class="max-w-2xl mx-auto text-base sm:text-lg text-brand-muted leading-relaxed mb-10">
           บริการรับออกแบบเว็บไซต์ แอปพลิเคชัน และงานดิจิทัลครบวงจร ไม่ว่าจะสไตล์มินิมอล โมเดิร์น หรือเฉพาะทางตามแบรนด์ของคุณ พร้อมบริการ<span class="text-brand-text font-medium">แอปสำเร็จรูปให้เช่ารายเดือน 5 แพ็กเกจ</span> ราคาประหยัด ขอบเขตชัดเจน พร้อมใช้งานทันที
         </p>
 
-        <!-- CTA Buttons -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
           <a
             href="#pricing"
@@ -253,7 +273,6 @@
           </a>
         </div>
 
-        <!-- Subtle Stats Bar -->
         <div class="mt-16 pt-8 border-t border-brand-border/80 grid grid-cols-2 sm:grid-cols-3 gap-6 max-w-2xl mx-auto">
           <div>
             <p class="font-mono text-2xl sm:text-3xl font-bold text-brand-green">100%</p>
@@ -282,7 +301,6 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Service Card 1 -->
         <div class="group relative bg-brand-card border border-brand-border hover:border-brand-green/60 rounded-2xl p-6 transition-all duration-200 hover:-translate-y-1">
           <div class="w-12 h-12 rounded-xl bg-brand-green/10 border border-brand-green/25 flex items-center justify-center text-brand-green mb-5">
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -299,7 +317,6 @@
           </p>
         </div>
 
-        <!-- Service Card 2 -->
         <div class="group relative bg-brand-card border border-brand-border hover:border-brand-green/60 rounded-2xl p-6 transition-all duration-200 hover:-translate-y-1">
           <div class="w-12 h-12 rounded-xl bg-brand-green/10 border border-brand-green/25 flex items-center justify-center text-brand-green mb-5">
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -315,7 +332,6 @@
           </p>
         </div>
 
-        <!-- Service Card 3 -->
         <div class="group relative bg-brand-card border border-brand-border hover:border-brand-green/60 rounded-2xl p-6 transition-all duration-200 hover:-translate-y-1">
           <div class="w-12 h-12 rounded-xl bg-brand-green/10 border border-brand-green/25 flex items-center justify-center text-brand-green mb-5">
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -332,7 +348,6 @@
           </p>
         </div>
 
-        <!-- Service Card 4 -->
         <div class="group relative bg-brand-card border border-brand-border hover:border-brand-green/60 rounded-2xl p-6 transition-all duration-200 hover:-translate-y-1">
           <div class="w-12 h-12 rounded-xl bg-brand-green/10 border border-brand-green/25 flex items-center justify-center text-brand-green mb-5">
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -353,7 +368,6 @@
 
     <!-- ==================== 4. PRICING / MONTHLY SUBSCRIPTION SECTION ==================== -->
     <section id="pricing" class="py-20 sm:py-24 border-y border-brand-border bg-[#161616] relative overflow-hidden">
-      <!-- Subtle geometric accent -->
       <svg class="pointer-events-none absolute -right-24 top-10 w-80 h-80 text-brand-green/[0.03]" viewBox="-40 -40 80 80">
         <use href="#rub-el-hizb" />
       </svg>
@@ -444,7 +458,7 @@
             <a
               href="#contact"
               data-select-service="Lite (แอปมือถือ)"
-              class="select-plan-btn w-full inline-flex items-center justify-center py-2.5 rounded-xl border border-brand-border hover:border-brand-green text-brand-text hover:text-brand-green font-medium text-xs transition-colors"
+              class="select-plan-btn w-full inline-flex items-center justify-center py-2.5 rounded-xl border border-brand-border text-brand-text hover:border-brand-green font-medium text-xs transition-colors"
             >
               เลือกแพ็กเกจ Lite
             </a>
@@ -501,7 +515,7 @@
             <a
               href="#contact"
               data-select-service="Starter (เว็บสำเร็จรูป)"
-              class="select-plan-btn w-full inline-flex items-center justify-center py-2.5 rounded-xl border border-brand-border hover:border-brand-green text-brand-text hover:text-brand-green font-medium text-xs transition-colors"
+              class="select-plan-btn w-full inline-flex items-center justify-center py-2.5 rounded-xl border border-brand-border text-brand-text hover:border-brand-green font-medium text-xs transition-colors"
             >
               เลือกแพ็กเกจ Starter
             </a>
@@ -562,7 +576,7 @@
             <a
               href="#contact"
               data-select-service="Growth (ขยายธุรกิจ)"
-              class="select-plan-btn w-full inline-flex items-center justify-center py-2.5 rounded-xl border border-brand-border hover:border-brand-green text-brand-text hover:text-brand-green font-medium text-xs transition-colors"
+              class="select-plan-btn w-full inline-flex items-center justify-center py-2.5 rounded-xl border border-brand-border text-brand-text hover:border-brand-green font-medium text-xs transition-colors"
             >
               เลือกแพ็กเกจ Growth
             </a>
@@ -570,7 +584,6 @@
 
           <!-- ===== Plan 4: Pro (Featured) ===== -->
           <div class="relative bg-brand-card border-2 border-brand-green rounded-2xl p-5 flex flex-col justify-between shadow-xl shadow-brand-green/10">
-            <!-- Top Badge -->
             <div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-green text-brand-bg font-mono text-[11px] font-bold whitespace-nowrap">
                 <svg class="w-3.5 h-3.5" viewBox="-40 -40 80 80">
@@ -629,7 +642,7 @@
             <a
               href="#contact"
               data-select-service="Pro (ยอดนิยม / Custom)"
-              class="select-plan-btn w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-brand-green hover:bg-brand-greenHover text-brand-bg font-semibold text-xs transition-colors"
+              class="select-plan-btn select-plan-btn-solid w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-brand-green hover:bg-brand-greenHover text-brand-bg font-semibold text-xs transition-colors"
             >
               เลือกแพ็กเกจ Pro
             </a>
@@ -686,7 +699,7 @@
             <a
               href="#contact"
               data-select-service="Business (องค์กร)"
-              class="select-plan-btn w-full inline-flex items-center justify-center py-2.5 rounded-xl border border-brand-border hover:border-brand-green text-brand-text hover:text-brand-green font-medium text-xs transition-colors"
+              class="select-plan-btn w-full inline-flex items-center justify-center py-2.5 rounded-xl border border-brand-border text-brand-text hover:border-brand-green font-medium text-xs transition-colors"
             >
               เลือกแพ็กเกจ Business
             </a>
@@ -928,7 +941,6 @@
         <p class="text-brand-muted text-sm mb-6">แปะไว้ในใบเสนอราคาและหน้าเว็บ เพื่อให้ทั้งสองฝ่ายเข้าใจตรงกัน</p>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <!-- Rule 1 -->
           <div class="bg-brand-card border border-brand-border rounded-2xl p-5">
             <div class="flex items-center gap-2.5 mb-3">
               <span class="w-8 h-8 rounded-lg bg-brand-green/10 border border-brand-green/25 flex items-center justify-center text-brand-green font-mono text-xs font-bold">01</span>
@@ -941,7 +953,6 @@
             </ul>
           </div>
 
-          <!-- Rule 2 -->
           <div class="bg-brand-card border border-brand-border rounded-2xl p-5">
             <div class="flex items-center gap-2.5 mb-3">
               <span class="w-8 h-8 rounded-lg bg-brand-green/10 border border-brand-green/25 flex items-center justify-center text-brand-green font-mono text-xs font-bold">02</span>
@@ -953,7 +964,6 @@
             </ul>
           </div>
 
-          <!-- Rule 3 -->
           <div class="bg-brand-card border border-brand-border rounded-2xl p-5">
             <div class="flex items-center gap-2.5 mb-3">
               <span class="w-8 h-8 rounded-lg bg-brand-green/10 border border-brand-green/25 flex items-center justify-center text-brand-green font-mono text-xs font-bold">03</span>
@@ -977,18 +987,18 @@
             <h2 class="text-2xl sm:text-4xl font-bold text-brand-text mt-2">ตัวอย่างผลงานและระบบ</h2>
           </div>
 
-          <!-- Filter Buttons -->
+          <!-- Filter Buttons (แก้: ตัด hover:text-brand-green ที่ทำให้ตัวหนังสือกลืนพื้นเขียว) -->
           <div class="flex flex-wrap gap-2" id="portfolio-filters">
             <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-sm font-medium bg-brand-green text-brand-bg transition-all">
               ทั้งหมด
             </button>
-            <button type="button" data-filter="web" class="filter-btn px-4 py-2 rounded-lg text-sm font-medium bg-brand-card border border-brand-border text-brand-muted hover:text-brand-green hover:border-brand-green/50 transition-all">
+            <button type="button" data-filter="web" class="filter-btn px-4 py-2 rounded-lg text-sm font-medium bg-brand-card border border-brand-border text-brand-muted transition-all">
               เว็บไซต์
             </button>
-            <button type="button" data-filter="app" class="filter-btn px-4 py-2 rounded-lg text-sm font-medium bg-brand-card border border-brand-border text-brand-muted hover:text-brand-green hover:border-brand-green/50 transition-all">
+            <button type="button" data-filter="app" class="filter-btn px-4 py-2 rounded-lg text-sm font-medium bg-brand-card border border-brand-border text-brand-muted transition-all">
               แอปพลิเคชัน
             </button>
-            <button type="button" data-filter="saas" class="filter-btn px-4 py-2 rounded-lg text-sm font-medium bg-brand-card border border-brand-border text-brand-muted hover:text-brand-green hover:border-brand-green/50 transition-all">
+            <button type="button" data-filter="saas" class="filter-btn px-4 py-2 rounded-lg text-sm font-medium bg-brand-card border border-brand-border text-brand-muted transition-all">
               ระบบรายเดือน
             </button>
           </div>
@@ -1081,7 +1091,6 @@
     <section id="contact" class="py-20 sm:py-24 border-t border-brand-border bg-[#161616]">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-12 items-start">
-          <!-- Left Info -->
           <div class="lg:col-span-2 space-y-6">
             <div>
               <span class="font-mono text-xs uppercase tracking-widest text-brand-green">&gt; CONTACT_US</span>
@@ -1091,7 +1100,6 @@
               </p>
             </div>
 
-            <!-- Quick Links -->
             <div class="space-y-3 pt-2">
               <a
                 href="#"
@@ -1125,7 +1133,6 @@
             </div>
           </div>
 
-          <!-- Right Form -->
           <div class="lg:col-span-3 bg-brand-card border border-brand-border rounded-2xl p-6 sm:p-8">
             <form id="contact-form" class="space-y-5">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -1272,7 +1279,7 @@
       const priceOlds = document.querySelectorAll('.price-old');
       const priceNotes = document.querySelectorAll('.price-note');
 
-      let isPromo = true; // เริ่มต้นที่ราคาโปรโมชั่น
+      let isPromo = true;
 
       function applyPricing() {
         billingToggle.setAttribute('aria-checked', String(isPromo));
@@ -1316,20 +1323,28 @@
         });
       });
 
-      // 3. Portfolio Filter
+      // 3. Portfolio Filter (แก้: ใช้คลาส active + CSS แยกชัดเจน)
       const filterBtns = document.querySelectorAll('.filter-btn');
       const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+      function setActiveFilterButton(activeBtn) {
+        filterBtns.forEach((b) => {
+          const isActive = b === activeBtn;
+          b.classList.toggle('active', isActive);
+
+          b.classList.toggle('bg-brand-green', isActive);
+          b.classList.toggle('text-brand-bg', isActive);
+          b.classList.toggle('border', !isActive);
+          b.classList.toggle('border-brand-border', !isActive);
+          b.classList.toggle('bg-brand-card', !isActive);
+          b.classList.toggle('text-brand-muted', !isActive);
+        });
+      }
 
       filterBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           const filter = btn.dataset.filter;
-
-          filterBtns.forEach((b) => {
-            b.classList.remove('bg-brand-green', 'text-brand-bg');
-            b.classList.add('bg-brand-card', 'border', 'border-brand-border', 'text-brand-muted');
-          });
-          btn.classList.add('bg-brand-green', 'text-brand-bg');
-          btn.classList.remove('bg-brand-card', 'border', 'border-brand-border', 'text-brand-muted');
+          setActiveFilterButton(btn);
 
           portfolioItems.forEach((item) => {
             const match = filter === 'all' || item.dataset.category === filter;
